@@ -1,0 +1,30 @@
+services:
+  bot:
+    build: .
+    container_name: whatsapp-sales-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+
+  # Opcional: descomente para ativar HTTPS automático com seu domínio (obrigatório para Webhook da Meta)
+  # caddy:
+  #   image: caddy:2-alpine
+  #   container_name: whatsapp-bot-caddy
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     - bot
+
+# volumes:
+#   caddy_data:
+#   caddy_config:

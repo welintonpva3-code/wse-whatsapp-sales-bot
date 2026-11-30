@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2093 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+15 TL
+(WSE SISTEMAS - MANUAL DE CONFIGURACAO E USO) Tj T*
+(==================================================) Tj T*
+() Tj T*
+(1. ACESSO AO PAINEL WEB) Tj T*
+(- URL: https://boot.wsesistemas.com.br/admin) Tj T*
+(- Usuario padrao: admin  |  Senha padrao: admin123) Tj T*
+(- Pode ser instalado como App \(PWA\) no celular: clique em Instalar App.) Tj T*
+(- Notificacoes: clique em Ativar Notificacoes no topo para alertas sonoros.) Tj T*
+() Tj T*
+(2. ABAS DO PAINEL) Tj T*
+(- Dashboard: resumo de pedidos, envios, conversas ativas e chamados.) Tj T*
+(- Chat ao Vivo: historico de conversas e envio de mensagens manuais.) Tj T*
+(- Produtos: cadastre o ID do produto \(ex: 2273\) e o link fixo) Tj T*
+(  \(ex: https://members.kavoo.com.br\) para nao enviar link que expira.) Tj T*
+(- Simular Venda: teste o disparo real para seu WhatsApp.) Tj T*
+(- Pedidos & Entregas: acompanhe status \(sent/failed\) e reenvie em 1 clique.) Tj T*
+(- Suporte: clique em qualquer chamado para abrir direto no Chat ao Vivo.) Tj T*
+(- Configuracoes: altere senha, WhatsApp de suporte, Meta e Webhooks.) Tj T*
+() Tj T*
+(3. INTEGRACAO COM A META \(WHATSAPP CLOUD API\)) Tj T*
+(- Webhook URL: https://boot.wsesistemas.com.br/webhook/whatsapp) Tj T*
+(- Verify Token: 184cf637eccc3b185c2801994a09f6e5) Tj T*
+(- Template aprovado: entrega_acesso_produto \(pt_BR, Utilidade, 3 variaveis\).) Tj T*
+() Tj T*
+(4. INTEGRACAO COM PLATAFORMAS DE VENDAS \(KAVOO E OUTRAS\)) Tj T*
+(- Kavoo Webhook \(evento SALE_APPROVED\):) Tj T*
+(  https://boot.wsesistemas.com.br/webhook/sales/kavoo?token=15ab28e74b183b3aa9a441c4261914de7acb) Tj T*
+(- Outras plataformas \(Hotmart, Kiwify, Kirvano, Cakto, Eduzz, Generic\):) Tj T*
+(  Use o gerador na aba Configuracoes -> Webhooks & Plataformas.) Tj T*
+(  Todas as plataformas funcionam simultaneamente.) Tj T*
+() Tj T*
+(5. SERVIDOR \(PROXMOX CT 104\)) Tj T*
+(- Diretorio: /opt/whatsapp-sales-bot  |  Porta interna: 3000) Tj T*
+(- Servico: systemctl status|restart whatsapp-sales-bot) Tj T*
+(- Proxy HTTPS: Caddy no host \(131.161.37.50\) -> 192.168.48.20:3000) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002385 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2455
+%%EOF

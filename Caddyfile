@@ -1,0 +1,4 @@
+# Substitua bot.seudominio.com.br pelo seu domínio apontando para o IP da VPS
+bot.seudominio.com.br {
+    reverse_proxy bot:3000
+}
