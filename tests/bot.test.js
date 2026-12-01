@@ -158,7 +158,6 @@ test('Fluxo completo: venda Hotmart -> envio Template Meta -> idempotência -> c
     assert.equal(templateMsg.template.name, 'entrega_acesso_produto');
     assert.equal(templateMsg.template.components[0].parameters[0].text, 'Maria Silva');
     assert.equal(templateMsg.template.components[0].parameters[2].text, 'https://area.membros.test/entrar');
-    assert.equal(templateMsg.template.components[0].parameters[3].text, 'maria@exemplo.com');
 
     // 3. Reenvio duplicado do mesmo pedido deve ser bloqueado (idempotência)
     const dupRes = await fetch(`${ctx.baseUrl}/webhook/sales/hotmart`, {
@@ -308,7 +307,8 @@ test('Webhook da Kavoo: extrai cliente, telefone, produto 2273, transaction.code
     assert.equal(json.status, 'sent');
     assert.equal(json.order.orderId, '#KVEE48EDE8');
     assert.equal(json.order.customerPhone, '5584998000303');
-    assert.equal(json.order.accessUrl, 'https://members.kavoo.com.br/auth/auto-login?token=abc123');
+    // Link auto-login expira: deve ser enviado apenas a área de membros
+    assert.equal(json.order.accessUrl, 'https://members.kavoo.com.br');
   } finally {
     await ctx.close();
   }

@@ -102,7 +102,7 @@ export function parseSaleWebhook(provider, body) {
       customerPhone: normalizePhone(customer.phone || ''),
       accessUrl: payload.links?.member || '',
       accessLogin: customer.email || '',
-      accessPassword: 'Use o link de acesso automático acima',
+      accessPassword: 'Entre com o e-mail da compra. No primeiro acesso, use "Esqueci minha senha".',
     };
   }
 
