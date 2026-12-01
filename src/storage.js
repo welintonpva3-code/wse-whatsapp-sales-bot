@@ -191,6 +191,59 @@ export class Storage {
     return Array.from(map.values()).sort((a, b) => (a.lastAt < b.lastAt ? 1 : -1));
   }
 
+  // --- CLIENTES (agregados de pedidos, conversas e chamados) ---
+  listCustomers() {
+    const map = new Map();
+    const keyFor = (phone) => {
+      const variants = phoneLookupVariants(phone);
+      if (!variants.length) return null;
+      for (const v of variants) if (map.has(v)) return v;
+      return variants[0];
+    };
+    const touch = (phone, fields, at) => {
+      const key = keyFor(phone);
+      if (!key) return null;
+      const c = map.get(key) || {
+        phone: key,
+        name: '',
+        email: '',
+        orders: 0,
+        products: [],
+        messages: 0,
+        tickets: 0,
+        firstSeenAt: at || null,
+        lastSeenAt: at || null,
+      };
+      if (fields.name && fields.name !== 'Cliente') c.name = fields.name;
+      if (fields.email) c.email = fields.email;
+      if (at && (!c.firstSeenAt || at < c.firstSeenAt)) c.firstSeenAt = at;
+      if (at && (!c.lastSeenAt || at > c.lastSeenAt)) c.lastSeenAt = at;
+      map.set(key, c);
+      return c;
+    };
+
+    for (const m of this.messages) {
+      const c = touch(m.phone, { name: m.contactName }, m.createdAt);
+      if (c) c.messages += 1;
+    }
+    for (const t of this.tickets) {
+      const c = touch(t.customerPhone, { name: t.customerName }, t.createdAt);
+      if (c) c.tickets += 1;
+    }
+    // Pedidos por último: nome/e-mail da compra têm prioridade sobre o perfil do WhatsApp
+    for (const o of this.orders) {
+      const c = touch(o.customerPhone, { name: o.customerName, email: o.customerEmail }, o.createdAt);
+      if (!c) continue;
+      c.orders += 1;
+      const product = o.productName || o.productId;
+      if (product && !c.products.includes(product)) c.products.push(product);
+    }
+
+    return Array.from(map.values())
+      .map((c) => ({ ...c, name: c.name || 'Cliente' }))
+      .sort((a, b) => String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || '')));
+  }
+
   getConversationMessages(phone, limit = 100) {
     const variants = new Set(phoneLookupVariants(phone));
     return this.messages

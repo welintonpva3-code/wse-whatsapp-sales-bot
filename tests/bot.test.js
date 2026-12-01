@@ -313,3 +313,39 @@ test('Webhook da Kavoo: extrai cliente, telefone, produto 2273, transaction.code
     await ctx.close();
   }
 });
+
+test('Admin: lista de clientes agrega pedidos, conversas e chamados por telefone', async () => {
+  const ctx = startTestServer({ dryRun: true });
+  try {
+    ctx.storage.saveOrder({
+      orderId: 'ORD-1',
+      customerName: 'Maria Souza',
+      customerEmail: 'maria@example.com',
+      customerPhone: '5511999998888',
+      productName: 'Curso A',
+      deliveryStatus: 'sent',
+    });
+    // Mesmo cliente, número sem o 9º dígito (como a Meta às vezes envia)
+    ctx.storage.appendMessage({ phone: '551199998888', contactName: 'Maria', direction: 'in', text: 'oi' });
+    ctx.storage.createTicket({ customerPhone: '5521987654321', customerName: 'João', message: 'ajuda' });
+
+    const unauth = await fetch(`${ctx.baseUrl}/api/admin/customers`);
+    assert.equal(unauth.status, 401);
+
+    const res = await fetch(`${ctx.baseUrl}/api/admin/customers`, {
+      headers: { 'X-Admin-Token': 'secret-admin' },
+    });
+    assert.equal(res.status, 200);
+    const { customers } = await res.json();
+    assert.equal(customers.length, 2);
+    const maria = customers.find((c) => c.email === 'maria@example.com');
+    assert.equal(maria.name, 'Maria Souza');
+    assert.equal(maria.orders, 1);
+    assert.equal(maria.messages, 1);
+    assert.deepEqual(maria.products, ['Curso A']);
+    const joao = customers.find((c) => c.name === 'João');
+    assert.equal(joao.tickets, 1);
+  } finally {
+    await ctx.close();
+  }
+});

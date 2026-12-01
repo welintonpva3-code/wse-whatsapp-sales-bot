@@ -234,6 +234,10 @@ export function createApp({ config = getConfig(), fetchImpl } = {}) {
     res.status(result.status === 'failed' ? 502 : 200).json(result);
   });
 
+  app.get('/api/admin/customers', requireAdmin, (_req, res) => {
+    res.json({ customers: storage.listCustomers() });
+  });
+
   app.get('/api/admin/chats', requireAdmin, (_req, res) => {
     res.json({ conversations: storage.listConversations() });
   });
